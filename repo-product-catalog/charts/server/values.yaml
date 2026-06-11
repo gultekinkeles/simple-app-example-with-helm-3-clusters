@@ -1,0 +1,54 @@
+replicaCount: 1
+name: server
+
+image:
+  repository: quay.io/gnunn/server
+  tag: "latest"
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 8080
+
+ports:
+  - containerPort: 8080
+    name: http
+  - containerPort: 8443
+    name: https
+  - containerPort: 8778
+    name: metrics
+
+resources:
+  requests:
+    memory: "250Mi"
+    cpu: "100m"
+  limits:
+    memory: "512Mi"
+
+probes:
+  liveness:
+    enabled: true
+    path: /q/health/live
+    initialDelaySeconds: 3
+    periodSeconds: 10
+  readiness:
+    enabled: true
+    path: /q/health/ready
+    initialDelaySeconds: 3
+    periodSeconds: 10
+
+route:
+  enabled: true
+  name: server-route
+
+labels:
+  app: server
+  app.kubernetes.io/name: server
+  app.kubernetes.io/component: backend
+  app.kubernetes.io/instance: server
+
+annotations:
+  app.openshift.io/connects-to: database
+  app.openshift.io/vcs-ref: master
+  app.openshift.io/vcs-uri: "https://github.com/gnunn-gitops/product-catalog-server"
+  app.openshift.io/runtime: quarkus

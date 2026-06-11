@@ -1,20 +1,27 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-namespace: web-pay
+namespace: web-pay-test
 
-resources:
-  - ../../components/nginx/base
-
-replicas:
+# Use Helm chart as the base
+helmCharts:
   - name: nginx
-    count: 1
+    repo: https://charts.example.com  # Update with your chart repo
+    version: 1.0.0
+    releaseName: nginx-test
+    namespace: web-pay-test
+    values:
+      replicaCount: 1
+      commonLabels:
+        environment: test
+      configMap:
+        name: index-html-test
 
 commonLabels:
   environment: test
 
 configMapGenerator:
-  - name: index-html
+  - name: index-html-test
     files:
-      - index.html
+      - index.html=index.html
 

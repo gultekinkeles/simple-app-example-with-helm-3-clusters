@@ -1,0 +1,6 @@
+apiVersion: v2
+name: server
+description: Server (Quarkus Backend) sub-chart for Product Catalog
+type: application
+version: 1.0.0
+appVersion: "1.0"

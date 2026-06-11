@@ -3,18 +3,22 @@ kind: Kustomization
 
 namespace: web-pay
 
-resources:
-  - ../../components/nginx/base
-
-replicas:
+# Use Helm chart as the base
+helmCharts:
   - name: nginx
-    count: 3
-
-commonLabels:
-  environment: prod
+    repo: https://charts.example.com  # Update with your chart repo
+    version: 1.0.0
+    releaseName: nginx
+    namespace: web-pay
+    values:
+      replicaCount: 3
+      commonLabels:
+        environment: prod
+      configMap:
+        name: index-html
 
 configMapGenerator:
   - name: index-html
     files:
-      - index.html
+      - index.html=index.html
 

@@ -1,19 +1,26 @@
-resources:
-- components/database/base
-- components/client/base
-- components/server/base
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
 
-replicas:
-- name: server
-  count: 2
-- name: client
-  count: 2
+namespace: product-catalog
 
-# patches:
-# - patch: |-
-#     - op: replace
-#       path: "/spec/template/spec/containers/0/resources/limits/memory"
-#       value: 1Gi
-#   target:
-#     kind: Deployment
-#     name: server
+# Use Helm chart as the base with sub-charts for each component
+helmCharts:
+  - name: product-catalog
+    repo: https://charts.example.com  # Update with your chart repo
+    version: 1.0.0
+    releaseName: product-catalog
+    namespace: product-catalog
+    values:
+      database:
+        enabled: true
+        replicaCount: 1
+      server:
+        enabled: true
+        replicaCount: 2
+      client:
+        enabled: true
+        replicaCount: 2
+
+commonLabels:
+  app.kubernetes.io/part-of: product-catalog
+  environment: dev

@@ -1,0 +1,15 @@
+apiVersion: v2
+name: nginx
+description: Nginx web server Helm chart with OpenShift support
+type: application
+version: 1.0.0
+appVersion: "1.20"
+keywords:
+  - nginx
+  - web-server
+  - openshift
+home: https://github.com/gultekinkeles/simple-app-example-with-helm-3-clusters
+sources:
+  - https://github.com/gultekinkeles/simple-app-example-with-helm-3-clusters
+maintainers:
+  - name: DevOps Team

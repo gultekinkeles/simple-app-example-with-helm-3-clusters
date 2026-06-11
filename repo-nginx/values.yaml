@@ -1,0 +1,71 @@
+# Default Helm values for nginx chart
+# This is a YAML-formatted file
+
+replicaCount: 1
+
+image:
+  repository: registry.redhat.io/rhel8/nginx-120
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+nameOverride: ""
+fullnameOverride: "nginx"
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+  name: http
+
+route:
+  enabled: true
+  name: nginx-route
+
+pvc:
+  enabled: true
+  name: nginx-html
+  size: 1Gi
+  accessModes:
+    - ReadWriteOnce
+
+deployment:
+  name: nginx
+  containerPort: 8080
+  containerName: nginx
+  s2iCommand: ["/usr/libexec/s2i/run"]
+  
+env:
+  - name: NGINX_CONTAINER_RUN_AS
+    value: nginx
+
+resources:
+  requests:
+    memory: "64Mi"
+    cpu: "100m"
+  limits:
+    memory: "256Mi"
+    cpu: "500m"
+
+labels:
+  app: nginx
+  app.kubernetes.io/name: nginx
+  app.kubernetes.io/component: webserver
+
+commonLabels:
+  environment: dev
+
+# Volume mounts for index.html
+volumeMounts:
+  - name: html-volume
+    mountPath: /opt/app-root/src/index.html
+    subPath: index.html
+
+# ConfigMap for index.html
+configMap:
+  name: index-html
+  data:
+    "custom-root.conf": |
+      location / {
+          root /tmp/html;
+          index index.html index.htm;
+      }

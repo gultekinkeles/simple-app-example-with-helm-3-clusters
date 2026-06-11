@@ -1,20 +1,26 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-namespace: product-catalog
+namespace: product-catalog-test
 
-resources:
-  - ../../components/client/base
-  - ../../components/server/base
-  - ../../components/database/base
-replicas:
-  - name: server
-    count: 1
-  - name: client
-    count: 1
+# Use Helm chart as the base
+helmCharts:
+  - name: product-catalog
+    repo: https://charts.example.com  # Update with your chart repo
+    version: 1.0.0
+    releaseName: product-catalog-test
+    namespace: product-catalog-test
+    values:
+      database:
+        enabled: true
+        replicaCount: 1
+      server:
+        enabled: true
+        replicaCount: 1
+      client:
+        enabled: true
+        replicaCount: 1
 
 commonLabels:
   environment: test
-
-patchesStrategicMerge:
-  - patches/route-host.yaml
+  app.kubernetes.io/part-of: product-catalog

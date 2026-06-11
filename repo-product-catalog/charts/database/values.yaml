@@ -1,0 +1,34 @@
+replicaCount: 1
+name: productdb
+image:
+  repository: registry.redhat.io/rhel8/mariadb-103
+  tag: "1"
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 3306
+  targetPort: 3306
+
+pvc:
+  enabled: true
+  name: productdb
+  size: 5Gi
+
+credentials:
+  username: productdb
+  password: Demo1234
+  rootPassword: Demo1234
+  databaseName: productdb
+
+resources:
+  requests:
+    memory: "100Mi"
+    cpu: "100m"
+  limits:
+    memory: "250Mi"
+
+labels:
+  app: productdb
+  app.kubernetes.io/name: productdb
+  app.kubernetes.io/component: database

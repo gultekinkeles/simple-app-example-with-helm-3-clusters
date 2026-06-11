@@ -1,20 +1,27 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-namespace: web-pay
+namespace: web-pay-pre-prod
 
-resources:
-  - ../../components/nginx/base
-
-replicas:
+# Use Helm chart as the base
+helmCharts:
   - name: nginx
-    count: 2
+    repo: https://charts.example.com  # Update with your chart repo
+    version: 1.0.0
+    releaseName: nginx-pre-prod
+    namespace: web-pay-pre-prod
+    values:
+      replicaCount: 2
+      commonLabels:
+        environment: pre-prod
+      configMap:
+        name: index-html-pre-prod
 
 commonLabels:
   environment: pre-prod
 
 configMapGenerator:
-  - name: index-html
+  - name: index-html-pre-prod
     files:
-      - index.html
+      - index.html=index.html
 
